@@ -1,0 +1,224 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.search-panel,
+.queue-panel {
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.search-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-controls input {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.search-controls select {
+  padding: 0.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tab {
+  border-radius: 999px;
+}
+
+.tab.active {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font-weight: 600;
+}
+
+.letter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.letter-button {
+  min-width: 2.2rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+}
+
+.letter-button.active {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font-weight: 600;
+}
+
+.browse-selected-title {
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+}
+
+.value-row {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.value-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 0.25rem;
+  text-align: left;
+  background: transparent;
+}
+
+.value-count {
+  opacity: 0.6;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.results-meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.result-row .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-row .song-name {
+  font-weight: 600;
+}
+
+.result-row .meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.player-wrap {
+  margin-bottom: 1rem;
+}
+
+.player-wrap iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 8px;
+}
+
+.player-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.now-playing-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.queue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.queue-row.playing {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 6px;
+}
+
+.queue-row .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.empty-state {
+  opacity: 0.6;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}

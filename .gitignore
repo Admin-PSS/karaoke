@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+
+# raw/older data exports superseded by SongList.xlsx, not read by any code
+Files/
+Backup/
+
+# sample media pulled down for local testing, never meant to be committed
+*.mp4
+*.mkv
+
+.claude/
