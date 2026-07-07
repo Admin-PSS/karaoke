@@ -1,5 +1,4 @@
-import { useMemo, useState } from 'react'
-import songs from './data/songs.json'
+import { useEffect, useMemo, useState } from 'react'
 import SearchPanel from './components/SearchPanel.jsx'
 import BrowsePanel from './components/BrowsePanel.jsx'
 import Queue from './components/Queue.jsx'
@@ -10,9 +9,16 @@ const MODES = [
 ]
 
 export default function App() {
+  const [songs, setSongs] = useState(null)
   const [mode, setMode] = useState('browse')
   const [queue, setQueue] = useState([])
   const [currentIndex, setCurrentIndex] = useState(null)
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/songs.json`)
+      .then((res) => res.json())
+      .then(setSongs)
+  }, [])
 
   const markedIds = useMemo(() => new Set(queue.map((s) => s.id)), [queue])
 
@@ -43,6 +49,10 @@ export default function App() {
       if (removedIndex < i) return i - 1
       return i
     })
+  }
+
+  if (!songs) {
+    return <div className="app-loading">Loading songs…</div>
   }
 
   return (

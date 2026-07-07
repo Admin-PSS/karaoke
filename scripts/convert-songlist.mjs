@@ -5,7 +5,7 @@ import XLSX from 'xlsx'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const SOURCE = path.join(__dirname, '..', 'SongList.xlsx')
-const OUT_DIR = path.join(__dirname, '..', 'src', 'data')
+const OUT_DIR = path.join(__dirname, '..', 'public', 'data')
 const OUT_FILE = path.join(OUT_DIR, 'songs.json')
 
 const workbook = XLSX.readFile(SOURCE)
